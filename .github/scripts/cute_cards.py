@@ -1,9 +1,8 @@
-"""Make the profile README cards: stats, top languages, streak and activity graph.
+"""Make the profile README cards: stats (with languages), streak and activity graph.
 
 Runs inside GitHub Actions (standard library only). Needs GITHUB_TOKEN and GH_USER
-in the environment. Writes profile/stats.svg, profile/top-langs.svg,
-profile/streak.svg and profile/activity.svg.
-The stats, languages and streak cards have no background: hot pink accents and grey
+in the environment. Writes profile/stats.svg, profile/streak.svg and profile/activity.svg.
+The stats and streak cards have no background: hot pink accents and grey
 text, readable on GitHub's light and dark themes.
 A token that belongs to the user also counts their private repositories' languages;
 the default Actions token sees public repositories only.
@@ -25,7 +24,7 @@ PINKS = ["#E8508E", "#EE77A8", "#F39BC0", "#F7BCD5", "#C23A73", "#9E2E5E"]
 
 PROFILE_QUERY = """query($login: String!) {
   user(login: $login) {
-    contributionsCollection { totalCommitContributions totalPullRequestContributions }
+    contributionsCollection { totalRepositoriesWithContributedCommits totalPullRequestContributions }
     repositories(ownerAffiliations: OWNER, isFork: false, first: 100) {
       nodes { languages(first: 10) { edges { size node { name } } } }
     }
@@ -228,47 +227,22 @@ def fetch_profile(user, token):
         for e in repo["languages"]["edges"]:
             langs[e["node"]["name"]] = langs.get(e["node"]["name"], 0) + e["size"]
     cc = u["contributionsCollection"]
-    return {"commits": cc["totalCommitContributions"], "prs": cc["totalPullRequestContributions"]}, langs
+    return {"repos": cc["totalRepositoriesWithContributedCommits"], "prs": cc["totalPullRequestContributions"]}, langs
 
 
 def demo_profile():
-    return ({"commits": 313, "prs": 19},
+    return ({"repos": 6, "prs": 19},
             {"Swift": 900000, "Python": 60000, "Java": 7000, "HTML": 6000, "JavaScript": 5000, "CSS": 4000})
 
 
-# Apple-style cards: system font, large semibold numbers in hot pink, small grey captions,
-# no background, no decoration. Both cards share one grid so they line up side by side.
+# Apple-style card: system font, large semibold numbers in hot pink, small grey captions,
+# no background and no decoration. One card sums up the past year and the languages used.
 SF = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif"
-CW, CH, PAD = 495, 150, 24
-COLS = [PAD + k * (CW - 2 * PAD) / 4 for k in range(4)]
 
 
-def card(title, subtitle, label, body):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {CW} {CH}" width="{CW}" height="{CH}" role="img" aria-label="{label}">
-<style>
-  text {{ font-family: {SF}; }}
-  .title {{ font-size: 17px; font-weight: 600; fill: {HOT}; }}
-  .sub {{ font-size: 12px; fill: {GREY}; }}
-  .num {{ font-size: 30px; font-weight: 600; fill: {HOT}; letter-spacing: -0.5px; }}
-  .cap {{ font-size: 12px; font-weight: 500; fill: {GREY}; }}
-</style>
-<text x="{PAD}" y="34" class="title">{title}</text>
-<text x="{CW - PAD}" y="34" class="sub" text-anchor="end">{subtitle}</text>
-{body}
-</svg>"""
-
-
-def metrics(items):
-    return "".join(f'<text x="{x:.1f}" y="112" class="num">{v}</text><text x="{x:.1f}" y="132" class="cap">{k}</text>'
-                   for x, (k, v) in zip(COLS, items))
-
-
-def stats_svg(items):
-    label = "GitHub activity, past 12 months: " + ", ".join(f"{k} {v}" for k, v in items)
-    return card("GitHub activity", "Past 12 months", label, metrics(items))
-
-
-def langs_svg(langs, n=4):
+def stats_svg(items, langs, n=4):
+    W, H, PAD = 840, 200, 24
+    cols = [PAD + k * (W - 2 * PAD) / 4 for k in range(4)]
     shown = sorted(((k, v) for k, v in langs.items() if k not in HIDDEN_LANGS), key=lambda kv: -kv[1])
     total = sum(v for _, v in shown) or 1
     top = shown[:n]
@@ -276,15 +250,37 @@ def langs_svg(langs, n=4):
     def pct(v):
         p = 100 * v / total
         return f"{p:.0f}%" if p >= 1 else "&lt;1%"
-    bar_w, gap, x, bar = CW - 2 * PAD, 3, float(PAD), ""
+    metrics = "".join(f'<text x="{x:.1f}" y="98" class="num">{v}</text><text x="{x:.1f}" y="120" class="cap">{k}</text>'
+                      for x, (k, v) in zip(cols, items))
+    bar_w, gap, x, bar = W - 2 * PAD, 3, float(PAD), ""
     for i, (_, v) in enumerate(top):
         w = bar_w * v / total
-        if w > 6:  # slivers under ~1% stay in the track; they are listed below the bar
-            bar += f'<rect x="{x:.2f}" y="52" width="{w - gap:.2f}" height="6" rx="3" fill="{PINKS[i]}"/>'
+        if w > 6:  # slivers under ~1% stay in the track; they are named in the legend
+            bar += f'<rect x="{x:.2f}" y="148" width="{w - gap:.2f}" height="6" rx="3" fill="{PINKS[i]}"/>'
         x += w
-    track = f'<rect x="{PAD}" y="52" width="{bar_w}" height="6" rx="3" fill="{HOT}" fill-opacity=".12"/>'
-    label = "Languages: " + ", ".join(f"{k} {pct(v).replace('&lt;', 'under ')}" for k, v in top)
-    return card("Languages", "By code size", label, track + bar + metrics([(k, pct(v)) for k, v in top]))
+    legend, lx = "", PAD
+    for i, (k, v) in enumerate(top):
+        legend += (f'<circle cx="{lx + 4}" cy="179" r="4" fill="{PINKS[i]}"/>'
+                   f'<text x="{lx + 14}" y="183" class="cap"><tspan class="lang">{k}</tspan> {pct(v)}</text>')
+        lx += 14 + 9 * len(k) + 52
+    label = ("GitHub, past 12 months: " + ", ".join(f"{k} {v}" for k, v in items) + ". Languages: "
+             + ", ".join(f"{k} {pct(v).replace('&lt;', 'under ')}" for k, v in top))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{label}">
+<style>
+  text {{ font-family: {SF}; }}
+  .title {{ font-size: 19px; font-weight: 600; fill: {HOT}; }}
+  .sub {{ font-size: 13px; fill: {GREY}; }}
+  .num {{ font-size: 38px; font-weight: 600; fill: {HOT}; letter-spacing: -0.5px; }}
+  .cap {{ font-size: 13px; font-weight: 500; fill: {GREY}; }}
+  .lang {{ font-weight: 600; }}
+</style>
+<text x="{PAD}" y="34" class="title">GitHub</text>
+<text x="{W - PAD}" y="34" class="sub" text-anchor="end">Past 12 months</text>
+{metrics}
+<rect x="{PAD}" y="148" width="{bar_w}" height="6" rx="3" fill="{HOT}" fill-opacity=".12"/>
+{bar}
+{legend}
+</svg>"""
 
 
 def main():
@@ -298,11 +294,10 @@ def main():
     total, since, cur, longest = streaks(days)
     year = dict(list(days.items())[-365:])
     y_total, _, _, y_longest = streaks(year)
-    items = [("Contributions", y_total), ("Commits", profile["commits"]),
-             ("Pull requests", profile["prs"]), ("Longest streak", f"{y_longest[0]}d")]
+    items = [("Contributions", y_total), ("Pull requests", profile["prs"]),
+             ("Repositories", profile["repos"]), ("Longest streak", f"{y_longest[0]}d")]
     OUT.mkdir(exist_ok=True)
-    (OUT / "stats.svg").write_text(stats_svg(items))
-    (OUT / "top-langs.svg").write_text(langs_svg(langs))
+    (OUT / "stats.svg").write_text(stats_svg(items, langs))
     (OUT / "streak.svg").write_text(streak_svg(total, since, cur, longest))
     (OUT / "activity.svg").write_text(activity_svg(days))
     print(items)

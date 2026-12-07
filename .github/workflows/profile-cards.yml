@@ -1,6 +1,6 @@
 name: Update profile cards
 
-# Redraws the stats, top languages, streak and activity cards and the contribution snake,
+# Redraws the stats, streak and activity cards and the contribution snake,
 # then commits them to /profile.
 # After setup, run it once by hand: Actions tab -> "Update profile cards" -> Run workflow.
 on:
@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Stats, languages, streak and activity cards
+      - name: Stats, streak and activity cards
         run: python3 .github/scripts/cute_cards.py
         env:
           GH_USER: ${{ github.repository_owner }}

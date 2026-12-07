@@ -98,8 +98,7 @@ Collaborative software development project.<br/>
 
 ### stats
 
-<img src="./profile/stats.svg" width="49%" alt="GitHub activity over the past 12 months" />
-<img src="./profile/top-langs.svg" width="49%" alt="Languages by code size" />
+<img src="./profile/stats.svg" width="100%" alt="GitHub activity over the past 12 months and most used languages" />
 
 ### contact
 
