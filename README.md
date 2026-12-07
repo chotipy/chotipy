@@ -12,37 +12,16 @@ Outside tech, mostly history, cultures, and cats.
 
 ### stack
 
-<img src="https://img.shields.io/badge/Python-FFE4EF?style=flat-square&logo=python&logoColor=E8508E" alt="Python" />
-<img src="https://img.shields.io/badge/Swift-FFE4EF?style=flat-square&logo=swift&logoColor=E8508E" alt="Swift" />
-<img src="https://img.shields.io/badge/Java-FFE4EF?style=flat-square&logo=openjdk&logoColor=E8508E" alt="Java" />
-<img src="https://img.shields.io/badge/PyTorch-FFE4EF?style=flat-square&logo=pytorch&logoColor=E8508E" alt="PyTorch" />
-<img src="https://img.shields.io/badge/YOLOv8-FFE4EF?style=flat-square" alt="YOLOv8" />
-<img src="https://img.shields.io/badge/OpenCV-FFE4EF?style=flat-square&logo=opencv&logoColor=E8508E" alt="OpenCV" />
-<img src="https://img.shields.io/badge/scikit--learn-FFE4EF?style=flat-square&logo=scikitlearn&logoColor=E8508E" alt="scikit-learn" />
-<img src="https://img.shields.io/badge/scikit--image-FFE4EF?style=flat-square" alt="scikit-image" />
-<img src="https://img.shields.io/badge/NumPy-FFE4EF?style=flat-square&logo=numpy&logoColor=E8508E" alt="NumPy" />
-<img src="https://img.shields.io/badge/SwiftUI-FFE4EF?style=flat-square&logo=swift&logoColor=E8508E" alt="SwiftUI" />
-<img src="https://img.shields.io/badge/iOS-FFE4EF?style=flat-square&logo=apple&logoColor=E8508E" alt="iOS" />
-<img src="https://img.shields.io/badge/watchOS-FFE4EF?style=flat-square&logo=apple&logoColor=E8508E" alt="watchOS" />
-<img src="https://img.shields.io/badge/HealthKit-FFE4EF?style=flat-square&logo=apple&logoColor=E8508E" alt="HealthKit" />
-<img src="https://img.shields.io/badge/MapKit-FFE4EF?style=flat-square&logo=apple&logoColor=E8508E" alt="MapKit" />
-<img src="https://img.shields.io/badge/HTML-FFE4EF?style=flat-square&logo=html5&logoColor=E8508E" alt="HTML" />
-<img src="https://img.shields.io/badge/CSS-FFE4EF?style=flat-square&logo=css&logoColor=E8508E" alt="CSS" />
-<img src="https://img.shields.io/badge/Streamlit-FFE4EF?style=flat-square&logo=streamlit&logoColor=E8508E" alt="Streamlit" />
-<img src="https://img.shields.io/badge/React_Native-FFE4EF?style=flat-square&logo=react&logoColor=E8508E" alt="React Native" />
-<img src="https://img.shields.io/badge/Git-FFE4EF?style=flat-square&logo=git&logoColor=E8508E" alt="Git" />
-<img src="https://img.shields.io/badge/GitHub-FFE4EF?style=flat-square&logo=github&logoColor=E8508E" alt="GitHub" />
-<img src="https://img.shields.io/badge/Xcode-FFE4EF?style=flat-square&logo=xcode&logoColor=E8508E" alt="Xcode" />
-<img src="https://img.shields.io/badge/Jupyter-FFE4EF?style=flat-square&logo=jupyter&logoColor=E8508E" alt="Jupyter" />
-<img src="https://img.shields.io/badge/VS_Code-FFE4EF?style=flat-square" alt="VS Code" />
-<img src="https://img.shields.io/badge/JavaScript-FFF1E0?style=flat-square&logo=javascript&logoColor=FF9F43" alt="JavaScript" />
-<img src="https://img.shields.io/badge/Node.js-FFF1E0?style=flat-square&logo=nodedotjs&logoColor=FF9F43" alt="Node.js" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python,swift,java,pytorch,opencv,sklearn,apple,react,html,css,git,github,vscode&theme=dark&perline=13" />
+  <img src="https://skillicons.dev/icons?i=python,swift,java,pytorch,opencv,sklearn,apple,react,html,css,git,github,vscode&theme=light&perline=13" alt="Python, Swift, Java, PyTorch, OpenCV, scikit-learn, Apple platforms, React Native, HTML, CSS, Git, GitHub, VS Code" />
+</picture>
 
-<sub>orange = currently learning</sub>
+<sub>also YOLOv8 · SwiftUI · MapKit · HealthKit · Xcode · Jupyter · currently learning JavaScript and Node.js</sub>
 
 <!--
 Not shown yet because I couldn't find them in your public repos or the folders I checked.
-Move any of these into the list above if they belong there:
+Add any of these to the stack above if they belong there:
 <img src="https://img.shields.io/badge/SQL-FFE4EF?style=flat-square" alt="SQL" />
 <img src="https://img.shields.io/badge/Pandas-FFE4EF?style=flat-square&logo=pandas&logoColor=E8508E" alt="Pandas" />
 <img src="https://img.shields.io/badge/macOS-FFE4EF?style=flat-square&logo=apple&logoColor=E8508E" alt="macOS" />
@@ -85,9 +64,9 @@ Collaborative software development project.<br/>
 
 ### contact
 
-<a href="mailto:balqis.muharda@gmail.com"><img src="https://img.shields.io/badge/Email-FFE4EF?style=flat-square&logo=gmail&logoColor=E8508E" alt="Email" /></a>
-<a href="https://adapenyu.com"><img src="https://img.shields.io/badge/adapenyu.com-FFE4EF?style=flat-square&logo=safari&logoColor=E8508E" alt="adapenyu.com" /></a>
-<!-- <a href="https://www.linkedin.com/in/YOUR-HANDLE"><img src="https://img.shields.io/badge/LinkedIn-FFE4EF?style=flat-square&logo=linkedin&logoColor=E8508E" alt="LinkedIn" /></a> -->
+<a href="mailto:balqis.muharda@gmail.com"><img src="https://img.shields.io/badge/Email-FFE4EF?style=flat&logo=gmail&logoColor=E8508E" alt="Email" /></a>
+<a href="https://adapenyu.com"><img src="https://img.shields.io/badge/adapenyu.com-FFE4EF?style=flat&logo=safari&logoColor=E8508E" alt="adapenyu.com" /></a>
+<!-- <a href="https://www.linkedin.com/in/YOUR-HANDLE"><img src="https://img.shields.io/badge/LinkedIn-FFE4EF?style=flat&logo=linkedin&logoColor=E8508E" alt="LinkedIn" /></a> -->
 
 <br/>
 
