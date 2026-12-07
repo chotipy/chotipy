@@ -6,11 +6,13 @@
 
 ### hi, i'm balqis.
 
-Computer Science student at BINUS University, working on applied machine learning and native Apple apps (most of the latter from Apple Developer Academy Bali). Currently learning full-stack development and working on [AdaPenyu](https://adapenyu.com).
+Computer Science student at BINUS University, working on applied machine learning and native Apple apps. Outside tech, mostly history, cultures, and cats.
 
-Outside tech, mostly history, cultures, and cats.
+**right now**
+- building the iOS app for [AdaPenyu](https://adapenyu.com) at Apple Developer Academy Bali
+- learning full-stack development through the [LIT Scholarship 2026](https://github.com/chotipy/lit-scholarship-2026)
 
-[adapenyu.com](https://adapenyu.com)&ensp;·&ensp;[linkedin](https://www.linkedin.com/in/balqismuharda/)&ensp;·&ensp;[email](mailto:balqis.muharda@gmail.com)
+say hi on [linkedin](https://www.linkedin.com/in/balqismuharda/) or by [email](mailto:balqis.muharda@gmail.com).
 
 ### stack
 
@@ -44,10 +46,6 @@ Counts people in indoor CCTV footage and labels crowd density as low, medium or 
 **[BeeSpace](https://github.com/aliciafelishaa/BeeSpace)**<br/>
 Mobile app for students to find and organise casual activities, with real-time chat. Front-end and UI/UX on a team of five.<br/>
 <sub>React Native · Expo · TypeScript · Firebase</sub>
-
-**iBear**<br/>
-Apple Watch app that pairs with a Bluetooth teddy bear for stress detection using HealthKit data. Built at Apple Developer Academy Bali.<br/>
-<sub>SwiftUI · watchOS · HealthKit · Core Bluetooth</sub>
 
 <!--
 Add when the repos are public, with links:
