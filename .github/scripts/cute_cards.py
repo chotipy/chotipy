@@ -1,0 +1,221 @@
+"""Make the pink streak card and animated activity graph for the profile README.
+
+Runs inside GitHub Actions (standard library only). Needs GITHUB_TOKEN and GH_USER
+in the environment. Writes profile/streak.svg and profile/activity.svg.
+Run locally with --demo to draw the cards from made-up numbers.
+"""
+import datetime as dt
+import json
+import os
+import random
+import sys
+import urllib.request
+from pathlib import Path
+
+OUT = Path("profile")
+PINK, HOT, PALE, BG, PLUM, ORANGE, SOFT = "#FF6FAE", "#E8508E", "#FFF5F9", "#FFF0F6", "#6B3A5B", "#FF9F43", "#FFC9DE"
+FONT = "'Nunito', 'Quicksand', 'Segoe UI', Ubuntu, Arial, sans-serif"
+
+QUERY = """query($login: String!, $from: DateTime!, $to: DateTime!) {
+  user(login: $login) {
+    createdAt
+    contributionsCollection(from: $from, to: $to) {
+      contributionCalendar { weeks { contributionDays { date contributionCount } } }
+    }
+  }
+}"""
+
+
+def gql(token, variables):
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=json.dumps({"query": QUERY, "variables": variables}).encode(),
+        headers={"Authorization": f"bearer {token}", "Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req) as r:
+        data = json.load(r)
+    if "errors" in data:
+        raise SystemExit(f"GitHub API error: {data['errors']}")
+    return data["data"]["user"]
+
+
+def fetch_days(user, token):
+    today = dt.datetime.now(dt.timezone.utc)
+    first = gql(token, {"login": user, "from": (today - dt.timedelta(days=365)).isoformat(), "to": today.isoformat()})
+    start_year = int(first["createdAt"][:4])
+    days = {}
+    for year in range(start_year, today.year + 1):
+        frm = dt.datetime(year, 1, 1, tzinfo=dt.timezone.utc)
+        to = min(dt.datetime(year, 12, 31, 23, 59, 59, tzinfo=dt.timezone.utc), today)
+        u = gql(token, {"login": user, "from": frm.isoformat(), "to": to.isoformat()})
+        for w in u["contributionsCollection"]["contributionCalendar"]["weeks"]:
+            for d in w["contributionDays"]:
+                days[d["date"]] = d["contributionCount"]
+    return dict(sorted(days.items()))
+
+
+def demo_days():
+    random.seed(7)
+    start = dt.date.today() - dt.timedelta(days=500)
+    return {str(start + dt.timedelta(days=i)): (random.choice([0, 0, 1, 2, 3, 5, 8]) if i % 9 else 0)
+            for i in range(501)}
+
+
+def fmt(d):
+    return dt.date.fromisoformat(d).strftime("%b %-d, %Y")
+
+
+def short(d):
+    return dt.date.fromisoformat(d).strftime("%b %-d")
+
+
+def streaks(days):
+    dates = list(days)
+    total = sum(days.values())
+    longest, lstart, lend = 0, None, None
+    run, rstart = 0, None
+    for d in dates:
+        if days[d] > 0:
+            if run == 0:
+                rstart = d
+            run += 1
+            if run > longest:
+                longest, lstart, lend = run, rstart, d
+        else:
+            run = 0
+    # current streak: today may still be empty without breaking it
+    cur, cend, cstart = 0, None, None
+    idx = len(dates) - 1
+    if idx >= 0 and days[dates[idx]] == 0:
+        idx -= 1
+    while idx >= 0 and days[dates[idx]] > 0:
+        cur += 1
+        cend = cend or dates[idx]
+        cstart = dates[idx]
+        idx -= 1
+    return total, dates[0], (cur, cstart, cend), (longest, lstart, lend)
+
+
+def heart_path(x, y, s):
+    return (f"M{x} {y + s * .3} C{x} {y - s * .2} {x - s * .6} {y - s * .2} {x - s * .6} {y + s * .25} "
+            f"C{x - s * .6} {y + s * .6} {x} {y + s * .85} {x} {y + s} "
+            f"C{x} {y + s * .85} {x + s * .6} {y + s * .6} {x + s * .6} {y + s * .25} "
+            f"C{x + s * .6} {y - s * .2} {x} {y - s * .2} {x} {y + s * .3} Z")
+
+
+def streak_svg(total, since, cur, longest):
+    W, H = 495, 195
+    c, cs, ce = cur
+    l, ls, le = longest
+    cur_range = f"{short(cs)} - {short(ce)}" if c else "start one today!"
+    long_range = f"{short(ls)} - {short(le)}" if l else "-"
+    col = [82, 247, 412]
+
+    def stat(x, num, label, sub, delay):
+        return (f'<g class="in" style="animation-delay:{delay}s">'
+                f'<text x="{x}" y="92" class="num">{num}</text>'
+                f'<text x="{x}" y="125" class="lbl">{label}</text>'
+                f'<text x="{x}" y="147" class="sub">{sub}</text></g>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{total} total contributions, current streak {c} days, longest streak {l} days">
+<style>
+  text {{ font-family: {FONT}; text-anchor: middle; }}
+  .num {{ font-size: 30px; font-weight: 800; fill: {HOT}; }}
+  .big {{ font-size: 32px; font-weight: 800; fill: {PLUM}; }}
+  .lbl {{ font-size: 14px; font-weight: 700; fill: {PLUM}; }}
+  .sub {{ font-size: 11px; fill: #A0708F; }}
+  .in {{ animation: in .8s ease-out both; }}
+  @keyframes in {{ from {{ opacity: 0; transform: translateY(10px); }} to {{ opacity: 1; transform: none; }} }}
+  .ring {{ stroke-dasharray: 251; stroke-dashoffset: 251; animation: draw 1.4s .3s ease-out forwards; }}
+  @keyframes draw {{ to {{ stroke-dashoffset: 0; }} }}
+  .beat {{ transform-origin: {col[1]}px 31px; animation: beat 1.2s ease-in-out infinite; }}
+  @keyframes beat {{ 0%,100% {{ transform: scale(1); }} 15% {{ transform: scale(1.25); }} 30% {{ transform: scale(1); }} }}
+</style>
+<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="16" fill="{BG}" stroke="{SOFT}" stroke-width="3"/>
+<line x1="165" y1="40" x2="165" y2="155" stroke="{SOFT}" stroke-width="2"/>
+<line x1="330" y1="40" x2="330" y2="155" stroke="{SOFT}" stroke-width="2"/>
+{stat(col[0], total, "Total Contributions", f"{fmt(since)} - Present", 0)}
+<circle cx="{col[1]}" cy="80" r="40" fill="none" stroke="{SOFT}" stroke-width="6"/>
+<circle class="ring" cx="{col[1]}" cy="80" r="40" fill="none" stroke="{PINK}" stroke-width="6" stroke-linecap="round" transform="rotate(-90 {col[1]} 80)"/>
+<path class="beat" d="{heart_path(col[1], 24, 16)}" fill="{ORANGE}" stroke="{BG}" stroke-width="3"/>
+<g class="in" style="animation-delay:.2s">
+  <text x="{col[1]}" y="92" class="big">{c}</text>
+  <text x="{col[1]}" y="145" class="lbl" style="fill:{HOT}">Current Streak</text>
+  <text x="{col[1]}" y="165" class="sub">{cur_range}</text>
+</g>
+{stat(col[2], l, "Longest Streak", long_range, .4)}
+</svg>"""
+
+
+def activity_svg(days, n=31):
+    W, H = 900, 300
+    L, R, T, B = 60, 30, 60, 50
+    items = list(days.items())[-n:]
+    vals = [v for _, v in items]
+    top = max(4, max(vals))
+    top = top + (-top % 4)
+    pw, ph = W - L - R, H - T - B
+    pts = [(L + i * pw / (len(vals) - 1), T + ph - v / top * ph) for i, v in enumerate(vals)]
+
+    def smooth(p):
+        d = f"M{p[0][0]:.1f} {p[0][1]:.1f}"
+        for i in range(1, len(p)):
+            x0, y0 = p[i - 1]
+            x1, y1 = p[i]
+            mx = (x0 + x1) / 2
+            d += f" C{mx:.1f} {y0:.1f} {mx:.1f} {y1:.1f} {x1:.1f} {y1:.1f}"
+        return d
+    line = smooth(pts)
+    area = line + f" L{pts[-1][0]:.1f} {T + ph} L{pts[0][0]:.1f} {T + ph} Z"
+    grid = ""
+    for k in range(5):
+        y = T + ph - k * ph / 4
+        grid += (f'<line x1="{L}" y1="{y:.1f}" x2="{W - R}" y2="{y:.1f}" stroke="{SOFT}" stroke-dasharray="4 6"/>'
+                 f'<text x="{L - 12}" y="{y + 4:.1f}" class="ax" text-anchor="end">{int(top * k / 4)}</text>')
+    xl = ""
+    for i, (d, _) in enumerate(items):
+        if i % 5 == 0 or i == len(items) - 1:
+            xl += f'<text x="{pts[i][0]:.1f}" y="{H - 22}" class="ax" text-anchor="middle">{short(d)}</text>'
+    dots = "".join(
+        f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{ORANGE}" stroke="{BG}" stroke-width="2" class="dot" '
+        f'style="animation-delay:{0.3 + i * 1.6 / len(pts):.2f}s"/>' for i, (x, y) in enumerate(pts))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Contribution activity over the last {n} days">
+<defs>
+  <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="{PINK}" stop-opacity=".45"/><stop offset="1" stop-color="{PINK}" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<style>
+  text {{ font-family: {FONT}; }}
+  .ttl {{ font-size: 18px; font-weight: 800; fill: {PLUM}; }}
+  .ax {{ font-size: 11px; fill: #A0708F; }}
+  .line {{ stroke-dasharray: 3000; stroke-dashoffset: 3000; animation: draw 2.2s ease-out forwards; }}
+  @keyframes draw {{ to {{ stroke-dashoffset: 0; }} }}
+  .area {{ opacity: 0; animation: fade 1s 1.4s ease-out forwards; }}
+  @keyframes fade {{ to {{ opacity: 1; }} }}
+  .dot {{ opacity: 0; animation: pop .4s ease-out forwards; transform-box: fill-box; transform-origin: center; }}
+  @keyframes pop {{ from {{ opacity: 0; transform: scale(0); }} to {{ opacity: 1; transform: scale(1); }} }}
+</style>
+<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="16" fill="{BG}" stroke="{SOFT}" stroke-width="3"/>
+<text x="{W / 2}" y="36" class="ttl" text-anchor="middle">my last {n} days of coding</text>
+<path d="{heart_path(W / 2 + 128, 22, 14)}" fill="{PINK}"/>
+{grid}{xl}
+<path class="area" d="{area}" fill="url(#fill)"/>
+<path class="line" d="{line}" fill="none" stroke="{PINK}" stroke-width="3.5" stroke-linecap="round"/>
+{dots}
+</svg>"""
+
+
+def main():
+    if "--demo" in sys.argv:
+        days = demo_days()
+    else:
+        days = fetch_days(os.environ["GH_USER"], os.environ["GITHUB_TOKEN"])
+    total, since, cur, longest = streaks(days)
+    OUT.mkdir(exist_ok=True)
+    (OUT / "streak.svg").write_text(streak_svg(total, since, cur, longest))
+    (OUT / "activity.svg").write_text(activity_svg(days))
+    print(f"total={total} current={cur[0]} longest={longest[0]}")
+
+
+if __name__ == "__main__":
+    main()
