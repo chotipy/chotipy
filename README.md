@@ -1,125 +1,117 @@
 <div align="center">
 
-<img src="./assets/header.svg" width="100%" alt="Pixel art of an orange cat with a pink bow saying meow hi" />
-
-## Hi 👋, I'm Balqis 🎀
-
-### iOS Developer · ML Explorer · Cat Person 🐾
-
-<img src="./assets/typing.svg" alt="iOS & watchOS developer / Machine learning explorer / Coding with a cat on my keyboard / Open to software engineering roles" />
-
-Building cute, thoughtful apps that help people (and sea turtles 🐢).
+<img src="./assets/header.svg" width="100%" alt="Pixel-art orange cat with a pink bow in a retro window" />
 
 </div>
 
----
+<img align="right" src="./assets/cat-coding.svg" width="200" alt="Pixel-art orange cat typing on a pink laptop" />
 
-<div align="center">
+### hi, i'm balqis.
 
-## 🌸 About Me
+Computer Science student at BINUS University, working on applied machine learning and native Apple apps (most of the latter from Apple Developer Academy Bali). Currently learning full-stack development and working on [AdaPenyu](https://adapenyu.com).
 
-</div>
-
-<img align="right" src="./assets/cat-coding.svg" width="320" alt="Pixel orange cat typing on a pink laptop" />
-
-**Balqis** here! A Computer Science student at **BINUS University** 💻
-
-I'm an alumna of **Apple Developer Academy @BINUS Bali** (Cohort 2026), where I built iOS and watchOS apps with Swift, HealthKit and MapKit through Challenge Based Learning.
-
-Right now I'm building **AdaPenyu** 🐢 with my team, an app that helps sea turtle conservationists, and leveling up in **full stack web development**.
-
-I also love **machine learning**: computer vision with **YOLOv8**, NLP, sentiment analysis and churn prediction.
-
-My goal is simple: build things that are useful, kind and a little bit cute ✨ I'm **open to software engineering roles**!
+Outside tech, mostly history, cultures, and cats.
 
 <br clear="right" />
 
----
+### stack
 
-<div align="center">
+**languages**<br/>
+<img src="https://img.shields.io/badge/Python-FFE4EF?style=flat-square&logo=python&logoColor=E8508E" alt="Python" />
+<img src="https://img.shields.io/badge/Swift-FFE4EF?style=flat-square&logo=swift&logoColor=E8508E" alt="Swift" />
+<img src="https://img.shields.io/badge/Java-FFE4EF?style=flat-square&logo=openjdk&logoColor=E8508E" alt="Java" />
 
-## 💌 Connect
+**machine learning & computer vision**<br/>
+<img src="https://img.shields.io/badge/PyTorch-FFE4EF?style=flat-square&logo=pytorch&logoColor=E8508E" alt="PyTorch" />
+<img src="https://img.shields.io/badge/YOLOv8-FFE4EF?style=flat-square" alt="YOLOv8" />
+<img src="https://img.shields.io/badge/OpenCV-FFE4EF?style=flat-square&logo=opencv&logoColor=E8508E" alt="OpenCV" />
+<img src="https://img.shields.io/badge/scikit--learn-FFE4EF?style=flat-square&logo=scikitlearn&logoColor=E8508E" alt="scikit-learn" />
+<img src="https://img.shields.io/badge/scikit--image-FFE4EF?style=flat-square" alt="scikit-image" />
+<img src="https://img.shields.io/badge/NumPy-FFE4EF?style=flat-square&logo=numpy&logoColor=E8508E" alt="NumPy" />
 
-<a href="https://github.com/chotipy"><img src="https://img.shields.io/badge/GitHub-FFF0F6?style=for-the-badge&logo=github&logoColor=E8508E" /></a>
-<a href="https://adapenyu.com"><img src="https://img.shields.io/badge/AdaPenyu-FF6FAE?style=for-the-badge&logo=apple&logoColor=white" /></a>
-<!-- Fill in your handle/email, then move these two lines outside this comment:
-<a href="https://www.linkedin.com/in/YOUR-HANDLE"><img src="https://img.shields.io/badge/LinkedIn-FF9F43?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-<a href="mailto:YOUR@EMAIL.COM"><img src="https://img.shields.io/badge/Email-E8508E?style=for-the-badge&logo=gmail&logoColor=white" /></a>
+**apple platforms**<br/>
+<img src="https://img.shields.io/badge/SwiftUI-FFE4EF?style=flat-square&logo=swift&logoColor=E8508E" alt="SwiftUI" />
+<img src="https://img.shields.io/badge/iOS-FFE4EF?style=flat-square&logo=apple&logoColor=E8508E" alt="iOS" />
+<img src="https://img.shields.io/badge/watchOS-FFE4EF?style=flat-square&logo=apple&logoColor=E8508E" alt="watchOS" />
+<img src="https://img.shields.io/badge/HealthKit-FFE4EF?style=flat-square&logo=apple&logoColor=E8508E" alt="HealthKit" />
+<img src="https://img.shields.io/badge/MapKit-FFE4EF?style=flat-square&logo=apple&logoColor=E8508E" alt="MapKit" />
+
+**web & cross-platform**<br/>
+<img src="https://img.shields.io/badge/HTML-FFE4EF?style=flat-square&logo=html5&logoColor=E8508E" alt="HTML" />
+<img src="https://img.shields.io/badge/CSS-FFE4EF?style=flat-square&logo=css&logoColor=E8508E" alt="CSS" />
+<img src="https://img.shields.io/badge/Streamlit-FFE4EF?style=flat-square&logo=streamlit&logoColor=E8508E" alt="Streamlit" />
+<img src="https://img.shields.io/badge/React_Native-FFE4EF?style=flat-square&logo=react&logoColor=E8508E" alt="React Native" />
+
+**tools**<br/>
+<img src="https://img.shields.io/badge/Git-FFE4EF?style=flat-square&logo=git&logoColor=E8508E" alt="Git" />
+<img src="https://img.shields.io/badge/GitHub-FFE4EF?style=flat-square&logo=github&logoColor=E8508E" alt="GitHub" />
+<img src="https://img.shields.io/badge/Xcode-FFE4EF?style=flat-square&logo=xcode&logoColor=E8508E" alt="Xcode" />
+<img src="https://img.shields.io/badge/Jupyter-FFE4EF?style=flat-square&logo=jupyter&logoColor=E8508E" alt="Jupyter" />
+<img src="https://img.shields.io/badge/VS_Code-FFE4EF?style=flat-square" alt="VS Code" />
+
+**currently learning**<br/>
+<img src="https://img.shields.io/badge/JavaScript-FFF1E0?style=flat-square&logo=javascript&logoColor=FF9F43" alt="JavaScript" />
+<img src="https://img.shields.io/badge/Node.js-FFF1E0?style=flat-square&logo=nodedotjs&logoColor=FF9F43" alt="Node.js" />
+
+<!--
+Not shown yet because I couldn't find them in your public repos or the folders I checked.
+Move any of these into the rows above if they belong there:
+<img src="https://img.shields.io/badge/SQL-FFE4EF?style=flat-square" alt="SQL" />
+<img src="https://img.shields.io/badge/Pandas-FFE4EF?style=flat-square&logo=pandas&logoColor=E8508E" alt="Pandas" />
+<img src="https://img.shields.io/badge/macOS-FFE4EF?style=flat-square&logo=apple&logoColor=E8508E" alt="macOS" />
+<img src="https://img.shields.io/badge/Supabase-FFE4EF?style=flat-square&logo=supabase&logoColor=E8508E" alt="Supabase" />
+<img src="https://img.shields.io/badge/MySQL-FFE4EF?style=flat-square&logo=mysql&logoColor=E8508E" alt="MySQL" />
+<img src="https://img.shields.io/badge/PostgreSQL-FFE4EF?style=flat-square&logo=postgresql&logoColor=E8508E" alt="PostgreSQL" />
+<img src="https://img.shields.io/badge/Docker-FFE4EF?style=flat-square&logo=docker&logoColor=E8508E" alt="Docker" />
+<img src="https://img.shields.io/badge/Google_Colab-FFE4EF?style=flat-square&logo=googlecolab&logoColor=E8508E" alt="Google Colab" />
+<img src="https://img.shields.io/badge/Figma-FFE4EF?style=flat-square&logo=figma&logoColor=E8508E" alt="Figma" />
 -->
 
-## 🧁 Tech Stack
+### selected projects
 
-<img src="https://skillicons.dev/icons?i=swift,py,java,html,css,pytorch,sklearn,git,github&theme=light&perline=9" alt="Swift, Python, Java, HTML, CSS, PyTorch, scikit-learn, Git, GitHub" />
+**[AdaPenyu](https://adapenyu.com)**<br/>
+Sea turtle identification for conservation teams. Rangers photograph a turtle's facial scales, the app suggests likely matches against known individuals, and each sighting is added to that turtle's history and map. Built by a team at Apple Developer Academy Bali with an iOS app, a macOS app and a matching backend. I work on the iOS app.<br/>
+<sub>SwiftUI · MapKit · PhotosUI · iOS</sub>
 
-<br/><br/>
+**[Crowd Detection](https://github.com/chotipy/Crowd_Detection-app)**<br/>
+Counts people in indoor CCTV images and video and labels crowd density as low, medium or high. YOLOv8 served through Streamlit, with a classical [HOG + SVM version](https://github.com/chotipy/svm_hog) for comparison. [Live demo](https://cctv-crowd-detection.streamlit.app).<br/>
+<sub>YOLOv8 · OpenCV · scikit-learn · Streamlit</sub>
 
-<img src="https://img.shields.io/badge/Xcode-FFF0F6?style=flat-square&logo=xcode&logoColor=E8508E" />
-<img src="https://img.shields.io/badge/watchOS-FFF0F6?style=flat-square&logo=apple&logoColor=E8508E" />
-<img src="https://img.shields.io/badge/HealthKit-FFF0F6?style=flat-square&logo=apple&logoColor=E8508E" />
-<img src="https://img.shields.io/badge/MapKit-FFF0F6?style=flat-square&logo=apple&logoColor=E8508E" />
-<img src="https://img.shields.io/badge/YOLOv8-FFF0F6?style=flat-square" />
-<img src="https://img.shields.io/badge/Jupyter-FFF0F6?style=flat-square&logo=jupyter&logoColor=FF9F43" />
+**[BeeSpace](https://github.com/aliciafelishaa/BeeSpace)**<br/>
+Mobile app for students to find and organise casual activities, with real-time chat. Front-end and UI/UX on a team of five.<br/>
+<sub>React Native · Expo · TypeScript · Firebase</sub>
 
-## 🎀 Featured Projects
+**iBear**<br/>
+Apple Watch app that pairs with a Bluetooth teddy bear for stress detection using HealthKit data. Built at Apple Developer Academy Bali.<br/>
+<sub>SwiftUI · watchOS · HealthKit · Core Bluetooth</sub>
 
-</div>
+<!--
+Add when the repos are public, with links:
+**SkinSync**<br/>
+CNN-based skin image classification.<br/>
+<sub>CNN · Python</sub>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h4>🐢 AdaPenyu</h4>
-      Mobile + desktop app built with conservationists from Nikoi Island and the Bali Sea Turtle Society. Tested via TestFlight with field teams and featured in an Apple Spotlight.
-      <br/><br/>
-      <a href="https://adapenyu.com">adapenyu.com →</a>
-    </td>
-    <td width="50%" valign="top">
-      <h4>⌚ iBear</h4>
-      Stress detection on Apple Watch: an IoT companion integrated with watchOS and HealthKit.
-      <br/><br/>
-      <code>Swift</code> <code>watchOS</code> <code>HealthKit</code>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h4>🗺️ Gloob Travel Buddy</h4>
-      iOS travel companion. I built the main map and profile features.
-      <br/><br/>
-      <code>Swift</code> <code>MapKit</code>
-    </td>
-    <td width="50%" valign="top">
-      <h4>👥 Crowd Detection</h4>
-      YOLOv8-based real time crowd detection and crowd level classification from mall CCTV footage.
-      <br/><br/>
-      <a href="https://github.com/chotipy/Crowd_Detection-app">View repo →</a>
-    </td>
-  </tr>
-</table>
+**BangunDev**<br/>
+Collaborative software development project.<br/>
+<sub>Node.js · Supabase</sub>
+-->
 
-<div align="center">
-
-## 📊 GitHub Stats
-
-<img src="./profile/streak.svg" alt="Contribution streak" />
-
-<br/>
-
-<img src="./profile/stats.svg" height="165" alt="GitHub stats" />
-<img src="./profile/top-langs.svg" height="165" alt="Top languages" />
-
-## 📈 Activity Graph
+### activity
 
 <img src="./profile/activity.svg" width="100%" alt="Contribution activity over the last 31 days" />
-
-<br/><br/>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/snake-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./profile/snake.svg" />
-  <img src="./profile/snake.svg" alt="An orange snake eating my contribution graph" />
+  <img src="./profile/snake.svg" width="100%" alt="Contribution graph being eaten by an orange snake" />
 </picture>
 
-<br/><br/>
+### contact
 
-<img src="./assets/footer.svg" width="100%" alt="Thanks for visiting, bye bye" />
+<a href="mailto:balqis.muharda@gmail.com"><img src="https://img.shields.io/badge/Email-FFE4EF?style=flat-square&logo=gmail&logoColor=E8508E" alt="Email" /></a>
+<a href="https://adapenyu.com"><img src="https://img.shields.io/badge/adapenyu.com-FFE4EF?style=flat-square&logo=safari&logoColor=E8508E" alt="adapenyu.com" /></a>
+<!-- <a href="https://www.linkedin.com/in/YOUR-HANDLE"><img src="https://img.shields.io/badge/LinkedIn-FFE4EF?style=flat-square&logo=linkedin&logoColor=E8508E" alt="LinkedIn" /></a> -->
 
-</div>
+<br/>
+
+<img src="./assets/footer.svg" width="100%" alt="Pixel-art cat walking across the footer" />
