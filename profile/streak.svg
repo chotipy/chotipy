@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 195" width="495" height="195" role="img" aria-label="406 total contributions, current streak 0 days, longest streak 5 days">
+<style>
+  text { font-family: 'Nunito', 'Quicksand', 'Segoe UI', Ubuntu, Arial, sans-serif; text-anchor: middle; }
+  .num { font-size: 30px; font-weight: 800; fill: #E8508E; }
+  .big { font-size: 32px; font-weight: 800; fill: #6B3A5B; }
+  .lbl { font-size: 14px; font-weight: 700; fill: #6B3A5B; }
+  .sub { font-size: 11px; fill: #A0708F; }
+  .in { animation: in .8s ease-out both; }
+  @keyframes in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .ring { stroke-dasharray: 251; stroke-dashoffset: 251; animation: draw 1.4s .3s ease-out forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .beat { transform-origin: 247px 31px; animation: beat 1.2s ease-in-out infinite; }
+  @keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(1); } }
+</style>
+<rect x="1.5" y="1.5" width="492" height="192" rx="16" fill="#FFF0F6" stroke="#FFC9DE" stroke-width="3"/>
+<line x1="165" y1="40" x2="165" y2="155" stroke="#FFC9DE" stroke-width="2"/>
+<line x1="330" y1="40" x2="330" y2="155" stroke="#FFC9DE" stroke-width="2"/>
+<g class="in" style="animation-delay:0s"><text x="82" y="92" class="num">406</text><text x="82" y="125" class="lbl">Total Contributions</text><text x="82" y="147" class="sub">Jan 1, 2023 - Present</text></g>
+<circle cx="247" cy="80" r="40" fill="none" stroke="#FFC9DE" stroke-width="6"/>
+<circle class="ring" cx="247" cy="80" r="40" fill="none" stroke="#FF6FAE" stroke-width="6" stroke-linecap="round" transform="rotate(-90 247 80)"/>
+<path class="beat" d="M247 28.8 C247 20.8 237.4 20.8 237.4 28.0 C237.4 33.6 247 37.6 247 40 C247 37.6 256.6 33.6 256.6 28.0 C256.6 20.8 247 20.8 247 28.8 Z" fill="#FF9F43" stroke="#FFF0F6" stroke-width="3"/>
+<g class="in" style="animation-delay:.2s">
+  <text x="247" y="92" class="big">0</text>
+  <text x="247" y="145" class="lbl" style="fill:#E8508E">Current Streak</text>
+  <text x="247" y="165" class="sub">start one today!</text>
+</g>
+<g class="in" style="animation-delay:0.4s"><text x="412" y="92" class="num">5</text><text x="412" y="125" class="lbl">Longest Streak</text><text x="412" y="147" class="sub">Dec 14 - Dec 18</text></g>
+</svg>

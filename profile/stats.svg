@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 195" width="495" height="195" role="img" aria-label="GitHub stats: Total stars 1, Commits (last year) 313, Pull requests 19, Issues 1, Contributed to (last year) 4">
+<style>text { font-family: 'Nunito', 'Quicksand', 'Segoe UI', Ubuntu, Arial, sans-serif; } .ttl { font-size: 18px; font-weight: 800; fill: #E8508E; }
+.lbl { font-size: 14px; font-weight: 700; fill: #6B3A5B; } .val { font-size: 14px; font-weight: 800; fill: #E8508E; }</style>
+<rect x="1.5" y="1.5" width="492" height="192" rx="16" fill="#FFF0F6" stroke="#FFC9DE" stroke-width="3"/>
+<text x="30" y="38" class="ttl">Balqis's GitHub stats</text>
+<g transform="translate(30 68)"><rect x="0" y="-9" width="9" height="9" rx="2" fill="#FF9F43"/><text x="20" y="0" class="lbl">Total stars:</text><text x="300" y="0" class="val">1</text></g><g transform="translate(30 93)"><rect x="0" y="-9" width="9" height="9" rx="2" fill="#FF9F43"/><text x="20" y="0" class="lbl">Commits (last year):</text><text x="300" y="0" class="val">313</text></g><g transform="translate(30 118)"><rect x="0" y="-9" width="9" height="9" rx="2" fill="#FF9F43"/><text x="20" y="0" class="lbl">Pull requests:</text><text x="300" y="0" class="val">19</text></g><g transform="translate(30 143)"><rect x="0" y="-9" width="9" height="9" rx="2" fill="#FF9F43"/><text x="20" y="0" class="lbl">Issues:</text><text x="300" y="0" class="val">1</text></g><g transform="translate(30 168)"><rect x="0" y="-9" width="9" height="9" rx="2" fill="#FF9F43"/><text x="20" y="0" class="lbl">Contributed to (last year):</text><text x="300" y="0" class="val">4</text></g>
+<g transform="translate(415 100)"><circle r="40" fill="none" stroke="#FFC9DE" stroke-width="6"/>
+<circle r="40" fill="none" stroke="#FF6FAE" stroke-width="6" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="55" transform="rotate(-90)"/>
+<text y="-2" text-anchor="middle" style="font-size:22px;font-weight:800;fill:#6B3A5B">313</text>
+<text y="16" text-anchor="middle" style="font-size:11px;fill:#A0708F">commits</text></g>
+</svg>

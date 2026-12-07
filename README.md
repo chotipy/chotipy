@@ -96,6 +96,12 @@ Collaborative software development project.<br/>
 <sub>Node.js · Supabase</sub>
 -->
 
+### stats
+
+<img src="./profile/stats.svg" width="49%" alt="GitHub stats" />
+<img src="./profile/top-langs.svg" width="49%" alt="Most used languages" />
+<img src="./profile/streak.svg" width="49%" alt="Contribution streak" />
+
 ### contact
 
 <a href="mailto:balqis.muharda@gmail.com"><img src="https://img.shields.io/badge/Email-FFE4EF?style=flat-square&logo=gmail&logoColor=E8508E" alt="Email" /></a>
