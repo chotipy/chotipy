@@ -74,7 +74,7 @@ Sea turtle identification for conservation teams. Rangers photograph a turtle's 
 <sub>SwiftUI · MapKit · PhotosUI · iOS</sub>
 
 **[Crowd Detection](https://github.com/chotipy/Crowd_Detection-app)**<br/>
-Counts people in indoor CCTV images and video and labels crowd density as low, medium or high. YOLOv8 served through Streamlit, with a classical [HOG + SVM version](https://github.com/chotipy/svm_hog) for comparison. [Live demo](https://cctv-crowd-detection.streamlit.app).<br/>
+Counts people in indoor CCTV images and video and labels crowd density as low, medium or high. YOLOv8 served through Streamlit, with a classical [HOG + SVM version](https://github.com/chotipy/svm_hog) for comparison. [Demo video](https://youtu.be/ADaMP5zTvqA).<br/>
 <sub>YOLOv8 · OpenCV · scikit-learn · Streamlit</sub>
 
 **[BeeSpace](https://github.com/aliciafelishaa/BeeSpace)**<br/>
@@ -95,16 +95,6 @@ CNN-based skin image classification.<br/>
 Collaborative software development project.<br/>
 <sub>Node.js · Supabase</sub>
 -->
-
-### activity
-
-<img src="./profile/activity.svg" width="100%" alt="Contribution activity over the last 31 days" />
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./profile/snake.svg" />
-  <img src="./profile/snake.svg" width="100%" alt="Contribution graph being eaten by an orange snake" />
-</picture>
 
 ### contact
 
