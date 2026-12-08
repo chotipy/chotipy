@@ -35,7 +35,7 @@ SQL · MySQL · PostgreSQL · Docker · Supabase · Figma · macOS
 
 ### past projects
 
-**[AdaPenyu](https://adapenyu.com)**&ensp;<sub>flagship</sub><br/>
+**[AdaPenyu](https://adapenyu.com)**<br/>
 Sea turtle identification for conservation teams. Rangers photograph a turtle's facial scales, the app suggests likely matches against known individuals, and each sighting is added to that turtle's history and map. Built by a team at Apple Developer Academy Bali, with an iOS app, a macOS app and a matching backend. I work on the iOS app.<br/>
 <sub>SwiftUI · MapKit · PhotosUI · iOS</sub>
 
