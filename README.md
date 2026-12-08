@@ -6,7 +6,7 @@
 
 ### hi, i'm balqis.
 
-Computer Science student at BINUS University, working on applied machine learning and native Apple apps. Outside tech, mostly history, cultures, and cats.
+cs @BINUS University, exploring a lot of things. outside tech, i appreciate history, cultures, and cats.
 
 **right now**
 - building the iOS app for [AdaPenyu](https://adapenyu.com) at Apple Developer Academy Bali
